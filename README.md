@@ -1,6 +1,6 @@
 # Differential Lanczos and Arnoldi algorithms
 
-Julia code accompanying Arieh Iserles and Marcus Webb, [*T-systems: a theory of orthonormal functions with a tridiagonal differentiation matrix*](https://arxiv.org/abs/2603.11628).
+Julia code accompanying Arieh Iserles and Marcus Webb, [*T-systems: a theory of orthonormal functions with a tridiagonal differentiation matrix*](https://arxiv.org/abs/2603.11628v2).
 
 Starting from a smooth seed $f$, the algorithms construct an orthonormal basis of the differential Krylov space $\operatorname{span}\{f,f',\ldots,f^{(N)}\}$ and the corresponding differentiation matrix. [Differential Lanczos](differential_lanczos.jl) (Algorithm 1) gives a skew-Hermitian tridiagonal matrix. [Differential Arnoldi](differential_arnoldi.jl) (Algorithm 2) allows more general Hermitian forms and gives an upper Hessenberg matrix.
 
@@ -89,7 +89,7 @@ julia --project=. reproduce_figures.jl --charlier my-figures
 julia --project=/path/to/repo /path/to/repo/reproduce_figures.jl --2d my-figures
 ```
 
-The numbering follows the revised manuscript. Figure 3.1 is a schematic.
+The numbering follows [arXiv v2](https://arxiv.org/abs/2603.11628v2). Figure 3.1 is a schematic.
 
 | Figure | Calculation | Output files without extensions |
 | --- | --- | --- |
