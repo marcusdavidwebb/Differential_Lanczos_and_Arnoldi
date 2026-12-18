@@ -2,7 +2,7 @@
 
 Julia code accompanying Arieh Iserles and Marcus Webb, [*T-systems: a theory of orthonormal functions with a tridiagonal differentiation matrix*](https://arxiv.org/abs/2603.11628v2).
 
-Starting from a smooth seed $f$, the algorithms construct an orthonormal basis of the differential Krylov space $\operatorname{span}\{f,f',\ldots,f^{(N)}\}$ and the corresponding differentiation matrix. [Differential Lanczos](differential_lanczos.jl) (Algorithm 1) gives a skew-Hermitian tridiagonal matrix. [Differential Arnoldi](differential_arnoldi.jl) (Algorithm 2) allows more general Hermitian forms and gives an upper Hessenberg matrix.
+Starting from a smooth seed $f$, the algorithms construct an orthonormal basis of the differential Krylov space $\mathrm{span}\lbrace f,f',\ldots,f^{(N)}\rbrace$ and the corresponding differentiation matrix. [Differential Lanczos](differential_lanczos.jl) (Algorithm 1) gives a skew-Hermitian tridiagonal matrix. [Differential Arnoldi](differential_arnoldi.jl) (Algorithm 2) allows more general Hermitian forms and gives an upper Hessenberg matrix.
 
 ## Installation
 
@@ -19,7 +19,7 @@ Either algorithm file can be included independently. Neither requires a graphics
 
 ## Example
 
-With the usual $L^2(\mathbb R)$ inner product, a Gaussian seed gives the signed Hermite functions of §3.2.1.
+With the usual $L^2(ℝ)$ inner product, a Gaussian seed gives the signed Hermite functions of §3.2.1.
 
 ```julia
 using SymPy
@@ -51,7 +51,7 @@ $$
 
 The arguments are a symbolic seed, a real symbolic variable, a function `inner_product(f, g)` and an integer `steps`. The form must be Hermitian, linear in its first argument and conjugate-linear in its second. The seed and its derivatives must belong to the domain of the form. An infinite sequence requires linearly independent derivatives.
 
-For `steps = N`, the algorithms return `N + 1` functions and a square matrix of order `N + 1`. Julia's `φ[n+1]` represents $\varphi_n$, with $\varphi_0=f/\|f\|$. The entry `D[m+1,n+1]` is $\langle\varphi_n',\varphi_m\rangle$. The first $N$ columns give the full expansions of the derivatives. The last column represents the projection of $\varphi_N'$ onto the computed span. At zero steps only the normalised seed and this one projection coefficient are returned.
+For `steps = N`, the algorithms return `N + 1` functions and a square matrix of order `N + 1`. Julia's `φ[n+1]` represents $\varphi_n$, with $\varphi_0=f/\lVert f\rVert$. The entry `D[m+1,n+1]` is $\langle\varphi_n',\varphi_m\rangle$. The first $N$ columns give the full expansions of the derivatives. The last column represents the projection of $\varphi_N'$ onto the computed span. At zero steps only the normalised seed and this one projection coefficient are returned.
 
 Lanczos requires $\langle f',g\rangle=-\langle f,g'\rangle$ on the differential Krylov spaces, including the appropriate boundary conditions. It returns a `Tridiagonal` matrix with the convention
 
@@ -63,7 +63,7 @@ $$
 Arnoldi projects the derivative successively against all preceding functions and the current function. It requires no integration-by-parts identity. The Hamiltonian examples use
 
 $$
-\langle f,g\rangle_V=\int_{\mathbb R}\bigl(f'\overline{g'}+Vf\overline g\bigr)\,\mathrm{d}x.
+\langle f,g\rangle_V=\int_{ℝ}\bigl(f'\overline{g'}+Vf\overline g\bigr)\thinspace\mathrm{d}x.
 $$
 
 For both algorithms the form must be finite and strictly positive on the seed and each residual to be normalised. It may be indefinite on the ambient space. Both routines raise `ArgumentError` if SymPy cannot establish finiteness and positivity, including when a residual vanishes. Specify assumptions on parameters where needed, for example `@syms a::positive`. Negative integer steps raise `ArgumentError` and non-integer arguments raise `MethodError`.
@@ -103,10 +103,10 @@ The numbering follows [arXiv v2](https://arxiv.org/abs/2603.11628v2). Figure 3.1
 
 The periodic examples in §2.4 use $\mathrm{d}x/(2\pi)$ on $[-\pi,\pi]$ and Fourier modes $e^{\mathrm{i}kx}$. Section 3.2.3 uses $\mathrm{d}x$, giving normalised spectral masses $(3/5)4^{-|k|}$. The Hamiltonian examples start from $\exp(-x^2/2)$ and normalise it separately for each potential.
 
-Figure 2.2 uses a single symmetric measure on $\mathbb Z$ derived from the Charlier weights,
+Figure 2.2 uses a single symmetric measure on $ℤ$ derived from the Charlier weights,
 
 $$
-\rho_k=\frac{a^{|k|}}{|k|!\,(2e^a-1)}.
+\rho_k=\frac{a^{|k|}}{|k|!(2e^a-1)}.
 $$
 
 The atom at zero occurs once. These weights give one irreducible tridiagonal matrix and real functions of alternating parity. The one-sided Charlier polynomials are orthogonal for a different measure. Adjoining their unshifted reflection would duplicate the constant Fourier mode.
