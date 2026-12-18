@@ -94,22 +94,12 @@ The numbering follows [arXiv v2](https://arxiv.org/abs/2603.11628v2). Figure 3.1
 | Figure | Calculation | Output files without extensions |
 | --- | --- | --- |
 | 2.1 | §2.4.2, four periodic functions for weights $2^{-\lvert k\rvert}$ | `Periodic0`–`Periodic3`, `PeriodicFunctions` |
-| 2.2 | §2.4.3, four periodic functions for the symmetric weights below, $a=1/2$ | `Charlier0`–`Charlier3`, `CharlierFunctions` |
+| 2.2 | §2.4.3, four periodic functions for the symmetric weights, $a=1/2$ | `Charlier0`–`Charlier3`, `CharlierFunctions` |
 | 2.3 | §§2.5 and 3.2.4, six functions from $\exp(-1/(1-x^2))$ on $(-1,1)$ | `Ess0`–`Ess5`, `EssFunctions` |
 | 3.2, left | §3.2.3, $b_0,\ldots,b_{10}$ for the periodic seed proportional to $3/(5-4\cos x)$ | `Period` |
 | 3.2, right | §3.2.4, $b_0,\ldots,b_{10}$ for the seed of Figure 2.3 | `Ess` |
 | 4.1 | §4.4, six H-system functions for $V(x)=x^4$ | `quarticHsystem` |
 | 4.2 | §4.5, entrywise moduli of the transposed $17\times17$ sections for $e^{-x^2}$, $x^4$, $1+x+x^2$ and $x^4-2x$, in that order | `Bar1`–`Bar4`, `HamiltonianMatrices` |
-
-The periodic examples in §2.4 use $\mathrm{d}x/(2\pi)$ on $[-\pi,\pi]$ and Fourier modes $e^{\mathrm{i}kx}$. Section 3.2.3 uses $\mathrm{d}x$, giving normalised spectral masses $(3/5)4^{-|k|}$. The Hamiltonian examples start from $\exp(-x^2/2)$ and normalise it separately for each potential.
-
-Figure 2.2 uses a single symmetric measure on $ℤ$ derived from the Charlier weights,
-
-$$
-\rho_k=\frac{a^{|k|}}{|k|!(2e^a-1)}.
-$$
-
-The atom at zero occurs once. These weights give one irreducible tridiagonal matrix and real functions of alternating parity. The one-sided Charlier polynomials are orthogonal for a different measure. Adjoining their unshifted reflection would duplicate the constant Fourier mode.
 
 ## Computational details
 
