@@ -103,7 +103,9 @@ The numbering follows [arXiv v2](https://arxiv.org/abs/2603.11628v2). Figure 3.1
 
 The periodic examples in §2.4 use $\mathrm{d}x/(2\pi)$ on $[-\pi,\pi]$ and Fourier modes $e^{\mathrm{i}kx}$. Section 3.2.3 uses $\mathrm{d}x$, giving normalised spectral masses $(3/5)4^{-|k|}$. The Hamiltonian examples start from $\exp(-x^2/2)$ and normalise it separately for each potential.
 
-Compared with [arXiv v1](https://arxiv.org/abs/2603.11628v1), Figure 2.1 follows the corrected normalisation and signs, and Figure 3.2 combines the two coefficient plots. Figure 2.2 uses a single symmetric measure on $\mathbb Z$ derived from the Charlier weights,
+Version 2 corrects the normalisation and signs in Figure 2.1 and the double counting of the constant Fourier mode in Figure 2.2. Figure 3.2 combines the two coefficient plots from [arXiv v1](https://arxiv.org/abs/2603.11628v1).
+
+Figure 2.2 uses a single symmetric measure on $\mathbb Z$ derived from the Charlier weights,
 
 $$
 \rho_k=\frac{a^{|k|}}{|k|!\,(2e^a-1)}.
