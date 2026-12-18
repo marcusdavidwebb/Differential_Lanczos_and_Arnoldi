@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying paper."
+type: software
+title: "Differential Lanczos and Arnoldi algorithms for T-systems and H-systems"
+repository-code: https://github.com/marcusdavidwebb/Differential_Lanczos_and_Arnoldi
+authors:
+  - family-names: Iserles
+    given-names: Arieh
+  - family-names: Webb
+    given-names: Marcus
+preferred-citation:
+  type: article
+  status: preprint
+  journal: arXiv
+  title: "T-systems: a theory of orthonormal functions with a tridiagonal differentiation matrix"
+  authors:
+    - family-names: Iserles
+      given-names: Arieh
+    - family-names: Webb
+      given-names: Marcus
+  year: 2026
+  doi: 10.48550/arXiv.2603.11628
+  url: https://arxiv.org/abs/2603.11628
